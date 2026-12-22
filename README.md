@@ -20,7 +20,13 @@ pip install -r requirements.txt
 (With Postgres.app, `createdb` and `psql` are in
 `/Applications/Postgres.app/Contents/Versions/latest/bin/`.)
 
-Edit `config.py`: set your database user (run `whoami`) and paste your API key.
+Set your database user and API key in the terminal before running the app:
+```
+export DB_USER="$(whoami)"
+export ORS_API_KEY="your-key"
+```
+Run these again in each new terminal window. Do not put your real API key in
+`config.py`, because it would be uploaded with your next commit.
 
 ## Run
 ```
