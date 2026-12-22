@@ -1,0 +1,479 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-color: #f4f4f4;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+#app {
+    text-align: center;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    width: 100%;
+    background:#f7f7f7
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+
+}
+
+#locationDropdown {
+    padding: 8px 35px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: auto; /* Or specific width */
+    margin-right: 20px;
+}
+
+.app-header {
+    padding: 10px;
+    text-align: center; /* Adds space below the header */
+}
+
+.app-header h2 {
+    margin: 0;
+    font-weight: bold;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a3f7c;
+    width: 100%;
+    font-size: 25px;
+    padding: 10px;
+    padding-right: 70px;
+}
+
+
+
+
+.blue-button {
+     background-color: #034694; /* Primary color */
+    color: white;
+    padding: 8px 35px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-right: 15px;
+
+}
+.blue-button:hover {
+    background-color: #0056b3;
+}
+
+.hospital-panel {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    background: #f8f8f8;
+    border-radius: 5px;
+}
+
+.hospital-data {
+    flex: 1;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 0 8px;
+}
+
+.hospital-data h3 {
+    color: #333;
+    text-align: center;
+}
+
+#hospitalPanel
+{
+display: flex;
+padding-left:20px;
+justify-content: space-around;
+padding-right:40px;
+}
+
+.save-button {
+    background-color: green; /* Primary color */
+    color: white;
+   padding: 8px 35px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-right: 30px; /* Ensure right margin for spacing */
+    margin-top: 0; /* Adjust top margin as needed, removed since flexbox centers it */
+}
+
+/* Add styles for the container if needed */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+
+.save-button:hover {
+    background-color: lightgreen; /* Lighter shade of green on hover */
+}
+
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 10px;
+    font-size: 14px; /* Smaller font size for the entire table */
+}
+
+th, td {
+    padding: 5px; /* Adjust padding as well for smaller text */
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+th {
+    background-color: #034694;
+    color: white;
+    font-size: 14px; /* Slightly larger font size for headers */
+}
+
+tr:hover {
+    background-color: #f4f4f4;
+}
+
+tr:nth-child(even) {
+    background-color: #e9e9e9;
+}
+
+.no-impact {
+    text-align: center;
+    color: green;
+    font-size: 14px;
+    margin: 5px 0;
+    font-weight: bold;
+
+}
+
+.impact {
+    text-align: center;
+    color: red;
+    font-size: 14px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+
+
+.icon-home{
+padding-right:5px
+}
+
+#map {
+    position: relative;
+    height: 400px;
+    display:block;
+    width:97%
+
+}
+
+#floodImpactInfo p {
+   /* Ensure there's a space between the table and the text */
+    font-weight: bold; /* Make text bold */
+}
+
+#floodImpactText {
+    color: red
+}
+
+.loader {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1500;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.remove-flood-btn {
+    background: #ff4d4d; /* Red background for delete button */
+    border: none;
+    border-radius: 5px;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.remove-flood-btn i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+.home-icon
+{
+margin-right:5px;
+}
+
+
+/* ================================================================
+   Added in the improved version
+   ================================================================ */
+
+#map { margin: 15px auto 0; border-radius: 6px; height: 450px; }
+
+.controls { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.blue-button { padding: 10px 22px; font-size: 14px; }
+
+/* Address search */
+.search-wrapper { position: relative; margin-right: 15px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #034694; }
+#addressInput {
+    width: 340px; padding: 10px 12px 10px 34px; font-size: 14px;
+    border: 1px solid #bbb; border-radius: 5px; outline: none;
+}
+#addressInput:focus { border-color: #034694; box-shadow: 0 0 0 2px rgba(3, 70, 148, 0.15); }
+.address-results {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2000;
+    list-style: none; margin: 4px 0 0; padding: 0; background: white; text-align: left;
+    border: 1px solid #ccc; border-radius: 5px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 260px; overflow-y: auto;
+}
+.address-results li { padding: 9px 12px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #eee; }
+.address-results li:hover { background: #eef4fb; }
+.address-results li.no-result { color: #888; cursor: default; }
+
+.current-location { text-align: left; padding: 0 20px 6px; color: #333; font-size: 13px; }
+
+.hint-row { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; min-height: 40px; }
+.hint { color: #034694; font-size: 13px; text-align: left; }
+.save-button { padding: 10px 22px; font-size: 14px; }
+
+/* Map legend */
+.map-legend {
+    background: rgba(255, 255, 255, 0.95); padding: 8px 10px; border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3); font-size: 12px; text-align: left; line-height: 20px;
+}
+.legend-line { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 4px solid; }
+.line-blue { border-color: #1565c0; border-top-style: dashed; }
+.line-red { border-color: #d32f2f; border-top-style: dashed; }
+.line-green { border-color: #2e7d32; }
+.legend-box {
+    display: inline-block; width: 22px; height: 12px; vertical-align: middle; margin-right: 8px;
+    background: rgba(0, 127, 255, 0.35); border: 2px solid #007FFF;
+}
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.dot-blue { background: #64b5f6; }
+.dot-green { background: #81c784; }
+
+/* Flood impact summary */
+.impact-box { margin: 12px 20px 0; padding: 10px 14px; border-radius: 5px; font-size: 14px; font-weight: bold; text-align: left; }
+.impact-bad { background: #fdecea; color: #b71c1c; border-left: 5px solid #d32f2f; }
+.impact-none { background: #e8f5e9; color: #1b5e20; border-left: 5px solid #2e7d32; }
+
+td:first-child { font-weight: bold; width: 160px; }
+.status-good { color: #2e7d32; font-weight: bold; }
+.status-bad { color: #c62828; font-weight: bold; }
+
+.small-button {
+    display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px;
+    text-decoration: none; color: white;
+}
+.call-button { background: #2e7d32; }
+.call-button:hover { background: #388e3c; }
+.maps-button { background: #034694; }
+.maps-button:hover { background: #0056b3; }
+
+/* Turn-by-turn directions */
+.directions-section { margin: 15px 20px 0; text-align: left; }
+.directions-section h3 { color: #034694; font-size: 16px; margin: 10px 0; }
+.directions-grid { display: flex; gap: 15px; align-items: flex-start; }
+.directions-card {
+    flex: 1; background: white; border-radius: 5px; padding: 8px 12px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1); font-size: 13px;
+}
+.directions-card summary { cursor: pointer; font-weight: bold; color: #034694; padding: 4px 0; }
+.directions-card ol { max-height: 260px; overflow-y: auto; padding-left: 22px; margin: 6px 0; }
+.directions-card li { padding: 3px 0; }
+.step-distance { color: #777; }
+
+/* Loader */
+.loader-box { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #034694; font-weight: bold; }
+
+/* Toast notifications */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+    min-width: 260px; max-width: 380px; padding: 12px 16px; border-radius: 5px; color: white;
+    font-size: 14px; text-align: left; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.5s;
+}
+.toast.hide { opacity: 0; }
+.toast-info { background: #034694; }
+.toast-success { background: #2e7d32; }
+.toast-error { background: #c62828; }
+
+@media (max-width: 900px) {
+    #header { flex-direction: column; gap: 10px; }
+    #addressInput { width: 260px; }
+    .directions-grid { flex-direction: column; }
+    .directions-card { width: 100%; }
+}
+#app { box-sizing: border-box; }
+
+#hospitalPanel { padding: 0 20px; }
+#map { width: calc(100% - 40px); }
+
+/* ================================================================
+   Version 3 features: alternatives, shelters, weather, SOS
+   ================================================================ */
+
+/* SOS button */
+.sos-button {
+    margin-left: 15px; padding: 10px 22px; font-size: 14px; font-weight: bold; color: white;
+    background: #c62828; border: none; border-radius: 5px; cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.6); animation: sos-pulse 2s infinite;
+}
+.sos-button:hover { background: #b71c1c; }
+@keyframes sos-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); }
+}
+
+/* Weather banner */
+.weather-banner {
+    margin: 0 20px 10px; padding: 10px 14px; border-radius: 5px; font-size: 13px; text-align: left;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+}
+.weather-main { flex: 1 1 400px; }
+.weather-current { color: #333; white-space: nowrap; }
+.weather-details { flex-basis: 100%; }
+.weather-details summary { cursor: pointer; font-weight: bold; }
+.weather-details ul { margin: 6px 0 0; padding-left: 20px; }
+.weather-ok { background: #e8f5e9; border-left: 5px solid #2e7d32; color: #1b5e20; }
+.weather-warn { background: #fff8e1; border-left: 5px solid #f9a825; color: #6d4c00; }
+.weather-flood { background: #fdecea; border-left: 5px solid #c62828; color: #b71c1c; }
+
+/* Shelter controls */
+.layer-controls { display: flex; align-items: center; gap: 15px; padding: 4px 20px 0; flex-wrap: wrap; font-size: 13px; }
+.toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #034694; font-weight: bold; }
+.toggle input { width: 16px; height: 16px; cursor: pointer; }
+.shelter-button { background: #6a1b9a; border: none; cursor: pointer; font-size: 13px; padding: 6px 12px; }
+.shelter-button:hover { background: #7b1fa2; }
+.shelter-status { color: #555; }
+.impact-shelter { background: #f3e5f5; color: #4a148c; border-left: 5px solid #6a1b9a; }
+.impact-shelter .small-button, .impact-bad .small-button { margin-left: 8px; font-weight: normal; }
+.popup-route-btn {
+    margin-top: 6px; padding: 4px 8px; font-size: 12px; color: white; background: #6a1b9a;
+    border: none; border-radius: 4px; cursor: pointer;
+}
+.legend-circle {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid white;
+    box-shadow: 0 0 0 1px #999; margin: 0 10px 0 6px; vertical-align: middle;
+}
+.line-purple { border-color: #7b1fa2; }
+
+/* Top 3 alternatives */
+.alternatives-section { margin: 15px 20px 5px; text-align: left; }
+.alternatives-section h3 { color: #034694; font-size: 16px; margin: 0 0 10px; }
+.alt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.alt-card {
+    display: flex; gap: 12px; background: white; border-radius: 6px; padding: 12px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.12); border: 2px solid transparent;
+}
+.alt-card.alt-selected { border-color: #7b1fa2; }
+.alt-card.alt-blocked { opacity: 0.75; }
+.alt-rank {
+    flex: 0 0 34px; height: 34px; border-radius: 50%; background: #034694; color: white;
+    font-weight: bold; font-size: 16px; display: flex; align-items: center; justify-content: center;
+}
+.alt-body { flex: 1; min-width: 0; }
+.alt-name { font-weight: bold; font-size: 14px; color: #222; }
+.alt-address { font-size: 12px; color: #666; margin: 2px 0 6px; }
+.alt-metrics { display: flex; gap: 14px; font-size: 13px; margin-bottom: 6px; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.badge-clear { background: #e8f5e9; color: #2e7d32; }
+.badge-detour { background: #fff8e1; color: #8d6e00; }
+.badge-blocked { background: #fdecea; color: #c62828; }
+.alt-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.route-button { background: #7b1fa2; border: none; cursor: pointer; }
+.route-button:hover { background: #8e24aa; }
+
+/* SOS modal */
+.modal {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 4000;
+    display: flex; align-items: center; justify-content: center;
+}
+.modal-box {
+    background: white; border-radius: 8px; width: min(520px, 92vw); padding: 18px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); text-align: left;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; }
+.modal-header h3 { margin: 0; color: #c62828; }
+.modal-close { background: none; border: none; font-size: 26px; cursor: pointer; color: #666; line-height: 1; }
+.modal-note { font-size: 13px; color: #555; margin: 8px 0; }
+#sosMessage {
+    width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; padding: 8px;
+    border: 1px solid #ccc; border-radius: 5px; resize: vertical;
+}
+.sos-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.sos-action {
+    display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 6px;
+    border-radius: 5px; color: white; text-decoration: none; font-size: 13px; font-weight: bold;
+    border: none; cursor: pointer; font-family: inherit;
+}
+.sos-action.sms { background: #2e7d32; }
+.sos-action.whatsapp { background: #25a244; }
+.sos-action.email { background: #034694; }
+.sos-action.copy { background: #546e7a; }
+.call-911 {
+    display: block; margin-top: 10px; padding: 10px; text-align: center; border-radius: 5px;
+    background: #c62828; color: white; text-decoration: none; font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .alt-grid { grid-template-columns: 1fr; }
+    .sos-actions { grid-template-columns: repeat(2, 1fr); }
+}
+.local-flood { flex-basis: 100%; font-weight: normal; }
+.local-flood b { font-weight: bold; }
+
+/* Alert banner: each row has its own colour */
+.weather-banner { flex-direction: column; align-items: stretch; gap: 6px; padding: 0; background: none; border: none; }
+.banner-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px;
+    padding: 9px 14px; border-radius: 5px; font-size: 13px;
+}
+.banner-text { flex: 1 1 400px; }
+.row-ok { background: #e8f5e9; border-left: 5px solid #2e7d32; color: #1b5e20; }
+.row-warn { background: #fff8e1; border-left: 5px solid #f9a825; color: #6d4c00; }
+.row-flood { background: #fdecea; border-left: 5px solid #c62828; color: #b71c1c; }
+.row-info { background: #eef4fb; border-left: 5px solid #034694; color: #034694; }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FloodZone Hospital Finder</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+</head>
+<body>
+<div id="loader" class="loader">
+    <div class="loader-box">
+        <div class="loader-spinner"></div>
+        <div id="loaderText">Working...</div>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<div id="app">
+    <div id="header">
+        <header class="app-header">
+            <h2>FloodZone Hospital Finder</h2>
+        </header>
+
+        <div class="controls">
+            <div class="search-wrapper">
+                <i class="fas fa-map-marker-alt search-icon"></i>
+                <input id="addressInput" type="text" autocomplete="off"
+                       placeholder="Search an address, e.g. Piedmont Park, Atlanta">
+                <ul id="addressResults" class="address-results"></ul>
+            </div>
+            <button class="blue-button" id="setCurrentLocationButton"><i class="fas fa-crosshairs home-icon"></i> Locate Me</button>
+            <button class="blue-button" id="searchButton"><i class="fas fa-search home-icon"></i> Find Hospitals</button>
+            <button class="sos-button" id="sosButton" title="Send an emergency message"><i class="fas fa-exclamation-triangle"></i> SOS</button>
+        </div>
+    </div>
+
+    <div id="weatherBanner" class="weather-banner" style="display:none;"></div>
+
+    <div id="currentLocationText" class="current-location">Starting point: detecting your location...</div>
+
+    <div class="hint-row">
+        <span class="hint">
+            <i class="fas fa-info-circle"></i>
+            Draw a flood area with the polygon tool on the left of the map, then click <b>Save Flood Area</b>.
+            Right-click anywhere on the map to start from that point.
+        </span>
+        <button id="saveRegionButton" class="save-button" style="display:none;"><i class="fas fa-save home-icon"></i> Save Flood Area</button>
+    </div>
+
+    <div class="layer-controls">
+        <label class="toggle">
+            <input type="checkbox" id="shelterToggle">
+            <span><i class="fas fa-house-damage"></i> Show shelters &amp; evacuation points</span>
+        </label>
+        <button class="small-button shelter-button" id="nearestShelterButton"><i class="fas fa-route"></i> Route to nearest shelter</button>
+        <span id="shelterStatus" class="shelter-status"></span>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="shelterInfo" class="impact-box impact-shelter" style="display:none;"></div>
+    <div id="floodImpactInfo" class="impact-box" style="display:none;"></div>
+
+    <div id="alternativesSection" class="alternatives-section" style="display:none;">
+        <h3><i class="fas fa-list-ol"></i> Top 3 Hospitals by Travel Time</h3>
+        <div id="alternativesList" class="alt-grid"></div>
+    </div>
+
+    <div id="hospitalPanel">
+        <table>
+            <thead>
+            <tr>
+                <th>Details</th>
+                <th><span class="legend-dot dot-blue"></span> Without Flood</th>
+                <th><span class="legend-dot dot-green"></span> With Flood</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Nearest Hospital</td><td id="nameWithoutFlood">-</td><td id="nameWithFlood">-</td></tr>
+            <tr><td>Address</td><td id="addressWithoutFlood">-</td><td id="addressWithFlood">-</td></tr>
+            <tr><td>Phone</td><td id="phoneWithoutFlood">-</td><td id="phoneWithFlood">-</td></tr>
+            <tr><td>Distance</td><td id="distanceWithoutFlood">-</td><td id="distanceWithFlood">-</td></tr>
+            <tr><td>Travel Time</td><td id="timeWithoutFlood">-</td><td id="timeWithFlood">-</td></tr>
+            <tr><td>Route Status</td><td id="statusWithoutFlood">-</td><td id="statusWithFlood">-</td></tr>
+            <tr><td>Navigate</td><td id="navWithoutFlood">-</td><td id="navWithFlood">-</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="directionsSection" class="directions-section" style="display:none;">
+        <h3><i class="fas fa-directions"></i> Turn-by-Turn Directions</h3>
+        <div class="directions-grid">
+            <details id="directionsWithoutFlood" class="directions-card">
+                <summary>Without flood route</summary>
+                <ol></ol>
+            </details>
+            <details id="directionsWithFlood" class="directions-card" open>
+                <summary>Flood-safe route</summary>
+                <ol></ol>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency SOS message -->
+<div id="sosModal" class="modal" style="display:none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Emergency SOS</h3>
+            <button class="modal-close" id="sosClose" aria-label="Close">&times;</button>
+        </div>
+        <p class="modal-note">This message includes your location and the best flood-safe hospital route.
+            You can edit it, then choose how to send it.</p>
+        <textarea id="sosMessage" rows="10"></textarea>
+        <div class="sos-actions">
+            <a id="sosSms" class="sos-action sms"><i class="fas fa-sms"></i> Messages</a>
+            <a id="sosWhatsapp" class="sos-action whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a id="sosEmail" class="sos-action email"><i class="fas fa-envelope"></i> Email</a>
+            <button id="sosCopy" class="sos-action copy"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+        <a href="tel:911" class="call-911"><i class="fas fa-phone"></i> Call 911</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
